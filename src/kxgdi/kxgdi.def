@@ -1,0 +1,18 @@
+LIBRARY kxgdi
+EXPORTS
+    BitBlt = GDI32.BitBlt
+    CreateCompatibleDC = GDI32.CreateCompatibleDC
+    CreateDCA = GDI32.CreateDCA
+    CreateDIBSection = GDI32.CreateDIBSection
+    D3DKMTCloseAdapter = GDI32.D3DKMTCloseAdapter
+    D3DKMTOpenAdapterFromLuid
+    D3DKMTQueryAdapterInfo = GDI32.D3DKMTQueryAdapterInfo
+    D3DKMTSetProcessSchedulingPriorityClass = GDI32.D3DKMTSetProcessSchedulingPriorityClass
+    DeleteDC = GDI32.DeleteDC
+    DeleteObject = GDI32.DeleteObject
+    GetClipBox = GDI32.GetClipBox
+    GetCurrentObject = GDI32.GetCurrentObject
+    GetObjectW = GDI32.GetObjectW
+    GetPixel = GDI32.GetPixel
+    SelectObject = GDI32.SelectObject
+    SetPixel = GDI32.SetPixel

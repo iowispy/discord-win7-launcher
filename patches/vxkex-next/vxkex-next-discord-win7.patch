@@ -1,0 +1,47 @@
+diff --git a/01-Extended DLLs/KxBase/process.c b/01-Extended DLLs/KxBase/process.c
+index 3c11cce..d022b8e 100644
+--- a/01-Extended DLLs/KxBase/process.c	
++++ b/01-Extended DLLs/KxBase/process.c	
+@@ -320,7 +320,8 @@ TryAgain:
+ 
+ 			ASSERT (FALSE);
+ 		} else {
+-			if (LastError == ERROR_NOT_SUPPORTED) {
++			if (LastError == ERROR_NOT_SUPPORTED ||
++				(LastError == ERROR_BAD_LENGTH && Attribute == PROC_THREAD_ATTRIBUTE_MITIGATION_POLICY)) {
+ 				switch (Attribute) {
+ 				case PROC_THREAD_ATTRIBUTE_MITIGATION_POLICY:
+ 					//
+diff --git a/01-Extended DLLs/KxDx/dx11.c b/01-Extended DLLs/KxDx/dx11.c
+index 13bdc1a..7aa1849 100644
+--- a/01-Extended DLLs/KxDx/dx11.c	
++++ b/01-Extended DLLs/KxDx/dx11.c	
+@@ -23,4 +23,15 @@ KXDXAPI HRESULT WINAPI D3D11On12CreateDevice(
+ 	OUT	D3D_FEATURE_LEVEL		*pChosenFeatureLevel	OPTIONAL)
+ {
+ 	return D3D11CreateDevice((IDXGIAdapter*)pDevice, D3D_DRIVER_TYPE_HARDWARE, NULL, Flags, pChosenFeatureLevel, FeatureLevels, D3D11_SDK_VERSION, ppDevice, pChosenFeatureLevel, ppImmediateContext);
++}
++
++KXDXAPI HRESULT WINAPI CreateDirect3D11DeviceFromDXGIDevice(
++	IN	IDXGIDevice				*dxgiDevice,
++	OUT	PVOID					*graphicsDevice)
++{
++	if (graphicsDevice) {
++		*graphicsDevice = NULL;
++	}
++
++	return E_NOINTERFACE;
+ }
+\ No newline at end of file
+diff --git a/01-Extended DLLs/KxDx/kxdx.def b/01-Extended DLLs/KxDx/kxdx.def
+index 0c81ccf..079e992 100644
+--- a/01-Extended DLLs/KxDx/kxdx.def	
++++ b/01-Extended DLLs/KxDx/kxdx.def	
+@@ -12,6 +12,7 @@ EXPORTS
+ 
+ 	;; dx11.c
+ 	D3D11On12CreateDevice
++	CreateDirect3D11DeviceFromDXGIDevice
+ 
+ 	;; dx12stub.c
+ 	;; These must be exported with ordinal. A lot of programs import by ordinal

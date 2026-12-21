@@ -1,0 +1,19 @@
+# Build outputs
+build/
+*.obj
+*.res
+*.exp
+*.lib
+*.pdb
+*.ilk
+
+# Prebuilt binaries for GitHub Releases (upload via GitHub Releases UI, do not commit)
+release_files/
+*.exe
+*.dll
+
+# Local IDE / OS junk
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
